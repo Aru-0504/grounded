@@ -1,0 +1,92 @@
+[
+  {
+    "question": "How many weeks of parental leave are available to employees?",
+    "expected_answer": "26 weeks",
+    "expected_document": "leave_policy.pdf",
+    "expected_page": 14
+  },
+  {
+    "question": "What is the reimbursement limit for business travel meals?",
+    "expected_answer": "Refer to reimbursement_policy.pdf",
+    "expected_document": "reimbursement_policy.pdf",
+    "expected_page": null
+  },
+  {
+    "question": "What is the company's remote work policy?",
+    "expected_answer": "Refer to remote_work_policy.pdf",
+    "expected_document": "remote_work_policy.pdf",
+    "expected_page": null
+  },
+  {
+    "question": "How many vacation days do employees get per year?",
+    "expected_answer": "20 days",
+    "expected_document": "benefits_handbook.pdf",
+    "expected_page": 8
+  },
+  {
+    "question": "What is the process for requesting time off?",
+    "expected_answer": "Submit request through HR portal at least 2 weeks in advance",
+    "expected_document": "leave_policy.pdf",
+    "expected_page": 3
+  },
+  {
+    "question": "What health insurance plans are available?",
+    "expected_answer": "PPO, HMO, and HDHP options",
+    "expected_document": "benefits_handbook.pdf",
+    "expected_page": 12
+  },
+  {
+    "question": "What is the company's policy on overtime pay?",
+    "expected_answer": "Overtime is paid at 1.5x regular rate for hours over 40 per week",
+    "expected_document": "employee_handbook.pdf",
+    "expected_page": 22
+  },
+  {
+    "question": "How do employees report workplace harassment?",
+    "expected_answer": "Contact HR hotline or submit anonymous report through ethics portal",
+    "expected_document": "code_of_conduct.pdf",
+    "expected_page": 15
+  },
+  {
+    "question": "What is the dress code policy?",
+    "expected_answer": "Business casual, with formal attire for client meetings",
+    "expected_document": "employee_handbook.pdf",
+    "expected_page": 5
+  },
+  {
+    "question": "What is the company's policy on expense reimbursement?",
+    "expected_answer": "Submit expenses within 30 days with receipts",
+    "expected_document": "reimbursement_policy.pdf",
+    "expected_page": 2
+  },
+  {
+    "question": "What training programs are available for new employees?",
+    "expected_answer": "Onboarding program, technical training, and leadership development",
+    "expected_document": "training_guide.pdf",
+    "expected_page": 1
+  },
+  {
+    "question": "What is the company's policy on using personal devices for work?",
+    "expected_answer": "BYOD policy requires MDM installation and security compliance",
+    "expected_document": "it_policy.pdf",
+    "expected_page": 7
+  },
+  {
+    "question": "How often are performance reviews conducted?",
+    "expected_answer": "Annual performance reviews with quarterly check-ins",
+    "expected_document": "performance_management.pdf",
+    "expected_page": 4
+  },
+  {
+    "question": "What is the policy on sick leave?",
+    "expected_answer": "10 paid sick days per year",
+    "expected_document": "leave_policy.pdf",
+    "expected_page": 6
+  },
+  {
+    "question": "What is the company's policy on social media use?",
+    "expected_answer": "Professional use only, no confidential information sharing",
+    "expected_document": "social_media_policy.pdf",
+    "expected_page": 1
+  }
+]
