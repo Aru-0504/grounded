@@ -1,10 +1,13 @@
-import React from "react";
+import React, { useState } from "react";
 import { Chat } from "./components/Chat";
 import { DocumentUpload } from "./components/DocumentUpload";
+import { DocumentLibrary } from "./components/DocumentLibrary";
 import { ApiKeySettings } from "./components/ApiKeySettings";
 import "./App.css";
 
 export default function App() {
+  const [libraryVersion, setLibraryVersion] = useState(0);
+
   return (
     <div className="app-shell">
       <header className="topbar">
@@ -26,7 +29,8 @@ export default function App() {
             <p>Bring your documents together and get answers you can trace back to the source.</p>
           </div>
 
-          <DocumentUpload />
+          <DocumentUpload onUploaded={() => setLibraryVersion((version) => version + 1)} />
+          <DocumentLibrary refreshToken={libraryVersion} />
 
           <div className="trust-card">
             <span className="trust-icon" aria-hidden="true">✓</span>

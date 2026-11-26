@@ -35,6 +35,13 @@ class IndexResponse(BaseModel):
     chunks_indexed: int
 
 
+class DocumentItem(BaseModel):
+    document: str
+    chunks_indexed: int
+    size_bytes: int
+    indexed: bool
+
+
 class HealthResponse(BaseModel):
     status: str
     qdrant_connected: bool

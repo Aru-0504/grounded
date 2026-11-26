@@ -20,6 +20,13 @@ export interface QueryResponse {
   retrieval: RetrievalDebug;
 }
 
+export interface DocumentItem {
+  document: string;
+  chunks_indexed: number;
+  size_bytes: number;
+  indexed: boolean;
+}
+
 const API_BASE = "/api";
 
 // Get API key from localStorage if available
@@ -126,5 +133,36 @@ export async function uploadDocument(file: File): Promise<{ document: string; ch
   } catch (err: any) {
     if (err.message?.startsWith("Server returned")) throw err;
     throw new Error("Cannot reach backend server. Please verify the backend is running on port 8000.");
+  }
+}
+
+export async function listDocuments(): Promise<DocumentItem[]> {
+  const res = await fetch(`${API_BASE}/documents`, { headers: getHeaders() });
+  if (!res.ok) {
+    const errorText = await res.text().catch(() => "");
+    throw new Error(`Server returned ${res.status}: ${errorText || res.statusText}`);
+  }
+  return res.json();
+}
+
+export async function reindexDocument(document: string): Promise<void> {
+  const res = await fetch(`${API_BASE}/documents/index/${encodeURIComponent(document)}`, {
+    method: "POST",
+    headers: getHeaders(),
+  });
+  if (!res.ok) {
+    const errorText = await res.text().catch(() => "");
+    throw new Error(`Server returned ${res.status}: ${errorText || res.statusText}`);
+  }
+}
+
+export async function deleteDocument(document: string): Promise<void> {
+  const res = await fetch(`${API_BASE}/documents/${encodeURIComponent(document)}`, {
+    method: "DELETE",
+    headers: getHeaders(),
+  });
+  if (!res.ok) {
+    const errorText = await res.text().catch(() => "");
+    throw new Error(`Server returned ${res.status}: ${errorText || res.statusText}`);
   }
 }

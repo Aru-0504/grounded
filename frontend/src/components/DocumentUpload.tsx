@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { uploadDocument } from "../api/client";
 
-export function DocumentUpload() {
+export function DocumentUpload({ onUploaded }: { onUploaded: () => void }) {
   const [status, setStatus] = useState<string>("");
   const [batchMode, setBatchMode] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -17,6 +17,7 @@ export function DocumentUpload() {
     try {
       const result = await uploadDocument(file);
       setStatus(`Indexed ${file.name} (${result.chunks_indexed} chunks)`);
+      onUploaded();
     } catch (error) {
       setUploadFailed(true);
       setStatus(`Upload failed: ${error instanceof Error ? error.message : String(error)}`);
@@ -54,6 +55,7 @@ export function DocumentUpload() {
       `Indexed ${successCount}/${files.length} documents (${totalChunks} chunks)` +
       (failedCount ? ` · ${failedCount} failed` : "")
     );
+    if (successCount > 0) onUploaded();
     setUploading(false);
     input.value = "";
   }
@@ -98,7 +100,7 @@ export function DocumentUpload() {
           multiple={batchMode}
           disabled={uploading}
           onChange={batchMode ? handleBatchUpload : handleSingleUpload}
-          accept=".pdf,.docx,.html"
+          accept=".pdf,.docx,.html,.htm"
         />
       </label>
 

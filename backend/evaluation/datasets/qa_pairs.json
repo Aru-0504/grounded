@@ -88,5 +88,26 @@
     "expected_answer": "Professional use only, no confidential information sharing",
     "expected_document": "social_media_policy.pdf",
     "expected_page": 1
+  },
+  {
+    "question": "What is the exact reimbursement limit in the fictional_synthetic_policy.pdf?",
+    "expected_answer": null,
+    "expected_document": null,
+    "expected_page": null,
+    "expected_abstain": true
+  },
+  {
+    "question": "Which approval code is listed in the fictional_synthetic_approval_guide.pdf?",
+    "expected_answer": null,
+    "expected_document": null,
+    "expected_page": null,
+    "expected_abstain": true
+  },
+  {
+    "question": "What is the renewal date stated in the fictional_synthetic_contract.pdf?",
+    "expected_answer": null,
+    "expected_document": null,
+    "expected_page": null,
+    "expected_abstain": true
   }
 ]

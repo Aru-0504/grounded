@@ -37,6 +37,10 @@ See the full design writeup for the reasoning behind each stage.
    ```
 5. Open the frontend at http://localhost:5173.
 
+Uploads accept PDF, DOCX, and HTML files up to 25 MB by default. The
+frontend's document library shows indexed chunk counts and lets you reindex
+or remove uploaded documents. Set `MAX_UPLOAD_SIZE_MB` to change the limit.
+
 ## Production configuration
 
 The default settings are for local development. Before deploying, set
@@ -81,16 +85,26 @@ and pull requests.
 ## Running the evaluation harness
 
 Compares dense-only, BM25-only, hybrid, and hybrid+reranked retrieval
-on the question set in `evaluation/datasets/qa_pairs.json`:
+on answerable questions in `evaluation/datasets/qa_pairs.json`. It also
+includes synthetic unanswerable examples, which should remain absent from
+the indexed evaluation corpus:
 
 ```bash
 cd backend
 python -m evaluation.run_eval
 ```
 
-Add more question/expected-document pairs to `qa_pairs.json` as you
-index more documents -- the more thorough this set, the more the
-comparison table actually means.
+To additionally measure abstention accuracy, citation correctness, and
+citation completeness using the configured generator and verifier:
+
+```bash
+python -m evaluation.run_eval --generation
+```
+
+This generation pass requires the evaluation documents, configured API
+credentials, and may incur LLM API costs. Add verified question/expected
+document pairs as you index more documents; mark genuinely unanswerable
+examples with `"expected_abstain": true`.
 
 ## Project layout
 

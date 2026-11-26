@@ -23,7 +23,12 @@ def citation_completeness(num_claims: int, num_cited_claims: int) -> float:
 def abstention_accuracy(
     predicted_abstain: list[bool], expected_abstain: list[bool]
 ) -> float:
+    if len(predicted_abstain) != len(expected_abstain):
+        raise ValueError("Predicted and expected abstention labels must have equal lengths.")
     if not predicted_abstain:
         return 0.0
-    correct = sum(p == e for p, e in zip(predicted_abstain, expected_abstain))
+    correct = sum(
+        predicted == expected
+        for predicted, expected in zip(predicted_abstain, expected_abstain)
+    )
     return correct / len(predicted_abstain)

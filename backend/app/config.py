@@ -44,6 +44,7 @@ class Settings(BaseSettings):
 
     # App
     log_level: str = "INFO"
+    max_upload_size_mb: int = 25
 
     # Verification
     use_llm_verification: bool = False  # Use LLM for citation verification (slower but more accurate)
@@ -66,6 +67,13 @@ class Settings(BaseSettings):
         """Ensure api_keys_str is always a string."""
         return str(v) if v is not None else ""
 
+    @field_validator("max_upload_size_mb")
+    @classmethod
+    def validate_max_upload_size(cls, value: int) -> int:
+        if value < 1:
+            raise ValueError("MAX_UPLOAD_SIZE_MB must be at least 1")
+        return value
+
     @property
     def api_keys(self) -> list[str]:
         """Parse comma-separated API keys string into a list."""
@@ -75,6 +83,10 @@ class Settings(BaseSettings):
     def cors_origin_list(self) -> list[str]:
         """Parse the comma-separated CORS origin allowlist."""
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+
+    @property
+    def max_upload_size_bytes(self) -> int:
+        return self.max_upload_size_mb * 1024 * 1024
 
     @model_validator(mode="after")
     def validate_production_settings(self) -> "Settings":
