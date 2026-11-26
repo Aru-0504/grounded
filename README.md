@@ -1,5 +1,7 @@
 # Grounded
 
+[![CI](https://github.com/Aru-0504/grounded/actions/workflows/ci.yml/badge.svg)](https://github.com/Aru-0504/grounded/actions/workflows/ci.yml)
+
 A production-oriented RAG system for answering questions over private
 company documentation, using hybrid retrieval (dense + BM25), reciprocal
 rank fusion, cross-encoder reranking, grounded generation, and citation
@@ -35,6 +37,21 @@ See the full design writeup for the reasoning behind each stage.
    ```
 5. Open the frontend at http://localhost:5173.
 
+## Production configuration
+
+The default settings are for local development. Before deploying, set
+`APP_ENV=production`, configure `CORS_ORIGINS` to the exact frontend origins
+(comma-separated, without `*`), and set `ENABLE_AUTH=true` with one or more
+strong API keys in `API_KEYS`. The API refuses to start in production if
+authentication or an explicit CORS allowlist is missing. Keep `.env` private
+and configure these values through your deployment platform's secret manager.
+
+Generate a strong API key with:
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(32))"
+```
+
 ## Running locally without Docker
 
 ```bash
@@ -57,6 +74,9 @@ npm run dev
 cd backend
 pytest
 ```
+
+GitHub Actions runs the backend tests and frontend production build on pushes
+and pull requests.
 
 ## Running the evaluation harness
 

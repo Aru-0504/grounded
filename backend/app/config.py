@@ -3,11 +3,16 @@ Central configuration for Grounded.
 Everything here is loaded from environment variables (.env), so no
 component hard-codes model names, hosts, or hyperparameters.
 """
-from pydantic import field_validator
-from pydantic_settings import BaseSettings
+from typing import Literal
+
+from pydantic import Field, field_validator, model_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
+    app_env: Literal["development", "production"] = "development"
+    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+
     # LLM
     anthropic_api_key: str = ""
     anthropic_model: str = "claude-sonnet-4-6"
@@ -39,33 +44,55 @@ class Settings(BaseSettings):
 
     # App
     log_level: str = "INFO"
-    
+
     # Verification
     use_llm_verification: bool = False  # Use LLM for citation verification (slower but more accurate)
     use_llm_claim_extraction: bool = False  # Use LLM for claim extraction (better for compound sentences)
-    
+
     # Caching
     enable_embedding_cache: bool = True  # Cache embeddings on disk to avoid recomputation
     cache_dir: str = ".cache"  # Directory for cached embeddings
-    
+
     # Authentication
     enable_auth: bool = False  # Enable API key authentication
-    api_keys_str: str = ""  # Comma-separated list of valid API keys
-    
+    api_keys_str: str = Field(
+        default="",
+        validation_alias="API_KEYS",
+    )  # Comma-separated list of valid API keys
+
     @field_validator("api_keys_str", mode="before")
     @classmethod
     def parse_api_keys(cls, v: str) -> str:
         """Ensure api_keys_str is always a string."""
         return str(v) if v is not None else ""
-    
+
     @property
     def api_keys(self) -> list[str]:
         """Parse comma-separated API keys string into a list."""
         return [key.strip() for key in self.api_keys_str.split(",") if key.strip()]
 
-    class Config:
-        env_file = ".env"
-        env_file_encoding = "utf-8"
+    @property
+    def cors_origin_list(self) -> list[str]:
+        """Parse the comma-separated CORS origin allowlist."""
+        return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+
+    @model_validator(mode="after")
+    def validate_production_settings(self) -> "Settings":
+        if self.app_env == "production":
+            if not self.enable_auth or not self.api_keys:
+                raise ValueError(
+                    "Production requires ENABLE_AUTH=true and at least one key in API_KEYS"
+                )
+            if not self.cors_origin_list or "*" in self.cors_origin_list:
+                raise ValueError(
+                    "Production requires explicit origins in CORS_ORIGINS; '*' is not allowed"
+                )
+        return self
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+    )
 
 
 settings = Settings()
