@@ -20,26 +20,35 @@ export function ApiKeySettings() {
   }
 
   return (
-    <div style={{ marginBottom: "20px", padding: "10px", border: "1px solid #ddd", borderRadius: "4px" }}>
-      <h3>API Key Settings</h3>
-      <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+    <details className="settings-card">
+      <summary>
+        <span>API key settings</span>
+        <span className="settings-optional">Optional</span>
+      </summary>
+      <div className="settings-content">
+        <label className="settings-label" htmlFor="api-key-input">API key</label>
         <input
+          id="api-key-input"
+          className="settings-input"
           type="password"
           value={apiKey}
           onChange={(e) => setApiKey(e.target.value)}
-          placeholder="Enter API key (if authentication is enabled)"
-          style={{ flex: 1, padding: "8px" }}
+          placeholder="Paste your key"
+          autoComplete="off"
         />
-        <button onClick={handleSave} disabled={saved}>
-          {saved ? "Saved!" : "Save"}
-        </button>
-        <button onClick={handleClear} disabled={!apiKey}>
-          Clear
-        </button>
+        <div className="settings-actions">
+          <button className="settings-save" type="button" onClick={handleSave} disabled={saved || !apiKey}>
+            {saved ? "Saved" : "Save key"}
+          </button>
+          <button className="settings-clear" type="button" onClick={handleClear} disabled={!apiKey}>
+            Clear
+          </button>
+        </div>
+        <p className="settings-help">
+          Stored only in this browser. You only need a key if server authentication is enabled.
+        </p>
+        {saved && <span className="visually-hidden" role="status">API key setting updated.</span>}
       </div>
-      <p style={{ fontSize: "12px", color: "#666", marginTop: "5px" }}>
-        API key is stored locally in your browser. Required only if server authentication is enabled.
-      </p>
-    </div>
+    </details>
   );
 }
